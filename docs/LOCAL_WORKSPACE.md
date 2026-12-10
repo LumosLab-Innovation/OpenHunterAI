@@ -45,7 +45,7 @@ The first start generates unique database, worker, ZAP, and encryption secrets.
 Existing `.env.local` is not overwritten. Keep the file private and preserve its
 encryption key when retaining encrypted target credentials.
 
-Set `OPENAI_API_KEY` or `DEEPSEEK_API_KEY` and the
+Set `OPENAI_API_KEY`, `DEEPSEEK_API_KEY`, or `NODECODE_API_KEY` and the
 `LLM_LOW_REASONING_*` / `LLM_HIGH_REASONING_*` provider/model values, then restart.
 Use IDs available to your provider account. Keys may incur provider charges;
 never paste them into an agent chat, report, or issue.

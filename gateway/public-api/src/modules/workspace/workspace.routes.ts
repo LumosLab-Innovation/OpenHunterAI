@@ -25,7 +25,8 @@ workspaceRoutes.get(
         model &&
           ((provider === "openai" && process.env.OPENAI_API_KEY) ||
             (provider === "deepseek" && process.env.DEEPSEEK_API_KEY) ||
-            (provider === "orcarouter" && process.env.ORCAROUTER_API_KEY)),
+            (provider === "orcarouter" && process.env.ORCAROUTER_API_KEY) ||
+            (provider === "nodecode" && process.env.NODECODE_API_KEY)),
       );
       return { role: role.toLowerCase(), provider, model, configured };
     });

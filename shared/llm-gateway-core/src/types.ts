@@ -23,7 +23,7 @@ export type LLMUseCase =
   | 'fix_prompt'
   | 'retest_reasoning';
 
-export type ProviderName = 'openai' | 'claude' | 'deepseek' | 'orcarouter';
+export type ProviderName = 'openai' | 'claude' | 'deepseek' | 'orcarouter' | 'nodecode';
 
 export interface LLMRequest {
   useCase: LLMUseCase;

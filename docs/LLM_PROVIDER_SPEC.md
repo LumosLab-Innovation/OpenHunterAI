@@ -46,6 +46,7 @@ settings; model IDs must be valid for your provider account.
 | `LLM_*_FALLBACK_PROVIDER` / `LLM_*_FALLBACK_MODEL` | Fallback route per alias |
 | `OPENAI_API_KEY` / `DEEPSEEK_API_KEY` | Keys passed into the default local stack |
 | `ORCAROUTER_API_KEY` | Named OrcaRouter Cyber Inference provider key (API key or PKCE-issued) |
+| `NODECODE_API_KEY` | Named Nodecode Cyber v1 provider key (`sk-nc-...`), passed into local Compose |
 
 The gateway also implements a `claude` adapter using `ANTHROPIC_API_KEY`, but the
 default local Compose file does not pass that key through. A gateway adapter's
@@ -68,6 +69,20 @@ loopback redirect), both configured on **Setup & models**. Model discovery uses
 catalog is used only when discovery fails. A relay `401` is terminal until the
 user reconnects — there is no refresh grant. See
 [ORCAROUTER.md](ORCAROUTER.md).
+
+### Nodecode Cyber v1
+
+`LLM_*_REASONING_PROVIDER=nodecode` routes an alias through the named
+[Nodecode Cyber v1](https://nodecode.ai/docs/cyber) provider
+(`https://api.nodecode.ai/v1`, OpenAI-compatible Chat Completions, Bearer
+auth with `sk-nc-...` keys). The model ID is `nodecode-cyber-v1`
+(1,048,576 context window, 131,072 max output tokens), operated by Foresight
+Labs (based in the Netherlands, EU) with memory-only zero data retention.
+
+Set `NODECODE_API_KEY` and the reasoning provider/model variables in `.env.local`
+and run `node ops/local.mjs restart`; local Compose forwards `NODECODE_API_KEY`
+and optional `NODECODE_BASE_URL` into the API, findings, and reporting services.
+See [NODECODE.md](NODECODE.md).
 
 Local Compose explicitly supplies model values; bare gateway defaults in
 [config.ts](../shared/llm-gateway-core/src/config.ts) differ. Do not rely on those
