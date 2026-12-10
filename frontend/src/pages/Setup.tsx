@@ -80,12 +80,41 @@ export function SetupPage() {
             onChange={(event) => setReasoningProvider(event.target.value)}
           >
             <option value="orcarouter">OrcaRouter Cyber Inference</option>
+            <option value="nodecode">Nodecode Cyber v1</option>
             <option value="deepseek">DeepSeek</option>
             <option value="openai">OpenAI</option>
             <option value="claude">Claude</option>
           </select>
           {reasoningProvider === "orcarouter" ? (
             <OrcaRouterProviderPanel />
+          ) : reasoningProvider === "nodecode" ? (
+            <div className="mt-4 rounded-lg border border-hairline px-4 py-3 text-xs leading-5 text-ink-muted">
+              <p>
+                Set <code>NODECODE_API_KEY</code> (<code>sk-nc-...</code>) and
+                route aliases to <code>nodecode</code> /{" "}
+                <code>nodecode-cyber-v1</code> in your private{" "}
+                <code>.env.local</code>, then run{" "}
+                <code>node ops/local.mjs restart</code>.
+              </p>
+              <div className="mt-2 flex flex-wrap gap-4">
+                <a
+                  href="https://nodecode.ai/docs/cyber"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-signal"
+                >
+                  Nodecode Cyber v1 docs <ArrowUpRight size={13} />
+                </a>
+                <a
+                  href="https://nodecode.ai/account/keys"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-signal"
+                >
+                  Create API key <ArrowUpRight size={13} />
+                </a>
+              </div>
+            </div>
           ) : (
             <p className="mt-4 rounded-lg border border-hairline px-4 py-3 text-xs leading-5 text-ink-muted">
               {reasoningProvider} stays configured through the private{" "}

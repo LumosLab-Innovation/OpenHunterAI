@@ -212,6 +212,7 @@ function llmHealth() {
     providers: {
       openai: { configured: Boolean(process.env.OPENAI_API_KEY) },
       deepseek: { configured: Boolean(process.env.DEEPSEEK_API_KEY) },
+      nodecode: { configured: Boolean(process.env.NODECODE_API_KEY) },
     },
   };
 }

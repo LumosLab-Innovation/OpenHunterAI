@@ -7,7 +7,13 @@ const ENV = process.env;
 
 function envProvider(name: string, fallback: ProviderName): ProviderName {
   const value = ENV[name] as ProviderName | undefined;
-  return value === 'openai' || value === 'claude' || value === 'deepseek' || value === 'orcarouter'
+  return (
+    value === 'openai' ||
+    value === 'claude' ||
+    value === 'deepseek' ||
+    value === 'orcarouter' ||
+    value === 'nodecode'
+  )
     ? value
     : fallback;
 }
